@@ -15,4 +15,9 @@ public static class UserMappers
             PasswordHash = passwordHash,
         };
     }
+    
+    public static void MapFrom(this User user, string passwordHash)
+    {
+        user.PasswordHash = passwordHash;
+    }
 }

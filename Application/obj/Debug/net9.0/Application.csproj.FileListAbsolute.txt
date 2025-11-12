@@ -13,3 +13,4 @@ C:\Users\HP\Desktop\C# Course\CleanArchWithCqrs\Application\obj\Debug\net9.0\App
 C:\Users\HP\Desktop\C# Course\CleanArchWithCqrs\Application\obj\Debug\net9.0\refint\Application.dll
 C:\Users\HP\Desktop\C# Course\CleanArchWithCqrs\Application\obj\Debug\net9.0\Application.pdb
 C:\Users\HP\Desktop\C# Course\CleanArchWithCqrs\Application\obj\Debug\net9.0\ref\Application.dll
+C:\Users\HP\Desktop\C# Course\CleanArchWithCqrs\Application\obj\Debug\net9.0\Application.sourcelink.json

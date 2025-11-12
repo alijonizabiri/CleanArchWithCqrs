@@ -1,6 +1,7 @@
 ﻿using Application.Auth.Commands;
 using Application.Common.Results;
 using Application.Interfaces;
+using Domain.Entities;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,7 +11,10 @@ namespace WebApi.Controllers;
 [Route("api/auth")]
 public class AuthController(
     ICommandHandler<LoginCommand, Result<string>> loginCommandHandler,
-    ICommandHandler<RegisterCommand, Result<string>> registerCommandHandler) 
+    ICommandHandler<RegisterCommand, Result<string>> registerCommandHandler,
+    ICommandHandler<RequestResetPasswordCommand, Result<string>> requestResetPasswordCommandHandler,
+    ICommandHandler<VerifyCodeCommand, Result<string>> verifyCodeCommandHandler,
+    ICommandHandler<ResetPasswordCommand, Result<string>> resetPasswordCommandHandler) 
     : ControllerBase
 {
     [HttpPost("login")]
@@ -30,6 +34,45 @@ public class AuthController(
     public async Task<IActionResult> RegisterAsync(RegisterCommand command)
     {
         var result = await registerCommandHandler.HandleAsync(command);
+
+        if (!result.IsSuccess)
+        {
+            return HandleError(result);
+        }
+        
+        return Ok(result.Message);
+    }
+    
+    [HttpPost("request-reset-password")]
+    public async Task<IActionResult> RequestResetPasswordAsync(RequestResetPasswordCommand command)
+    {
+        var result = await requestResetPasswordCommandHandler.HandleAsync(command);
+
+        if (!result.IsSuccess)
+        {
+            return HandleError(result);
+        }
+        
+        return Ok(result.Message);
+    }
+    
+    [HttpPost("verify-code")]
+    public async Task<IActionResult> VerifyCodeAsync(VerifyCodeCommand command)
+    {
+        var result = await verifyCodeCommandHandler.HandleAsync(command);
+
+        if (!result.IsSuccess)
+        {
+            return HandleError(result);
+        }
+        
+        return Ok(result.Message);
+    }
+    
+    [HttpPost("reset-password")]
+    public async Task<IActionResult> ResetPasswordAsync(ResetPasswordCommand command)
+    {
+        var result = await resetPasswordCommandHandler.HandleAsync(command);
 
         if (!result.IsSuccess)
         {
